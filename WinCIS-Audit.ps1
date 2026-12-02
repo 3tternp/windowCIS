@@ -329,11 +329,12 @@ $Collector = {
     $cSel = 'Scan Selection'
     if ($TargetType -ne 'Auto') {
         $match = ($TargetType -eq 'Workstation' -and $isWS) -or ($TargetType -eq 'Server' -and $isMS) -or ($TargetType -eq 'DomainController' -and $isDC)
-        $st = 'Manual'; if ($match) { $st = 'Pass' }
+        # A confirmation is informational (kept out of the compliance score); a mismatch needs review
+        $st = 'Manual'; if ($match) { $st = 'Info' }
         Add-Result 'SEL-01' $cSel "Selected target type matches the detected role ($TargetType)" 'SEL' $st $TargetType $role 'The detected role decides which checks run. Select the correct target type, or confirm the machine is what you expect.'
     }
     if ($ExpectedOS -and $ExpectedOS -ne 'Auto') {
-        $st = 'Manual'; if ($osName -eq $ExpectedOS) { $st = 'Pass' }
+        $st = 'Manual'; if ($osName -eq $ExpectedOS) { $st = 'Info' }
         Add-Result 'SEL-02' $cSel 'Selected operating system matches the detected operating system' 'SEL' $st $ExpectedOS $osName 'Checks are chosen from the detected build, not from the selection. Verify you scanned the intended machine.'
     }
 
