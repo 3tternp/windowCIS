@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIS Benchmark Audit Report (SAMPLE)</title><style>:root{--bg:#f5f6f8;--surface:#fff;--text:#1d2330;--muted:#5d6678;--border:#dfe3ea;--accent:#2457c5;
+--pass:#1a7f45;--passbg:#e3f5ea;--fail:#b3261e;--failbg:#fde8e6;--manual:#8a5a00;--manualbg:#fff1d6;--info:#42526e;--infobg:#e9edf3;--bar:#e3e7ee}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--surface:#1b2029;--text:#e6e9ef;--muted:#9aa4b5;--border:#2c3340;--accent:#7fa6ff;
+--pass:#5fd48d;--passbg:#14301f;--fail:#ff8b82;--failbg:#3a1a18;--manual:#ffc566;--manualbg:#3a2d10;--info:#a9b6cc;--infobg:#242b37;--bar:#2c3340}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:0}.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--surface);position:sticky;top:0}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-Pass{background:var(--passbg);color:var(--pass)}.b-Fail{background:var(--failbg);color:var(--fail)}
+.b-Manual{background:var(--manualbg);color:var(--manual)}.b-Info{background:var(--infobg);color:var(--info)}
+.lvl{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 6px}
+.score{display:flex;align-items:center;gap:10px;min-width:160px}.bar{flex:1;height:8px;background:var(--bar);border-radius:4px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .p{background:var(--pass)}.bar .f{background:var(--fail)}.bar .m{background:var(--manual)}
+.pct{font-weight:700;font-size:18px;min-width:64px}
+.hosthead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.tools button,.tools input{font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:5px 10px}
+.tools button{cursor:pointer}.tools button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+.tools input{min-width:220px;flex:1}
+tr.chk{cursor:pointer}tr.chk:hover td{background:var(--bg)}
+tr.det td{background:var(--bg);font-size:13px}
+.det dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:4px 12px}.det dt{color:var(--muted)}.det dd{margin:0;white-space:pre-wrap;word-break:break-word}
+tbody.cat>tr.cathead td{background:var(--infobg);font-weight:700;padding:6px 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 18px;margin:0 0 8px}.facts div{display:flex;gap:8px}.facts b{color:var(--muted);font-weight:500;min-width:110px}
+.err{background:var(--failbg);color:var(--fail);padding:10px;border-radius:8px}
+details.note{color:var(--muted);font-size:13px}
+a{color:var(--accent)}
+@media print{.tools{display:none}tr.det{display:table-row!important}tr.det[hidden]{display:table-row!important}.card{break-inside:avoid-page}}
+@media(max-width:700px){th:nth-child(5),td:nth-child(5){display:none}}</style></head><body><div class="wrap">
+<div class="err" style="margin-bottom:12px">SAMPLE REPORT - fabricated data for layout preview only. Not the result of a real audit.</div>
+<h1>CIS Benchmark &amp; Active Directory Audit Report</h1><p class="sub">Generated 2026-12-02 09:30 &middot; WinCIS-Audit v2.0 &middot; 3 system(s) &middot; profile: L2</p>
+<div class="card"><h2>Overview</h2><table><thead><tr><th>System</th><th>OS</th><th>Role</th><th>Compliance</th><th>Pass</th><th>Fail</th><th>Review</th></tr></thead><tbody>
+<tr><td><a href="#h0">DC01</a></td><td>Windows Server 2022</td><td>Domain Controller</td><td><div class="score"><span class="pct">40.7%</span><span class="bar"><i class="p" style="width:37.9%"></i><i class="f" style="width:55.2%"></i><i class="m" style="width:6.9%"></i></span></div></td><td>11</td><td>16</td><td>2</td></tr>
+<tr><td><a href="#h1">SRV-APP01</a></td><td>Windows Server 2012 R2</td><td>Member/Standalone Server</td><td><div class="score"><span class="pct">50.0%</span><span class="bar"><i class="p" style="width:44.4%"></i><i class="f" style="width:44.4%"></i><i class="m" style="width:11.1%"></i></span></div></td><td>4</td><td>4</td><td>1</td></tr>
+<tr><td><a href="#h2">WKS-001</a></td><td>Windows 11</td><td>Workstation</td><td><div class="score"><span class="pct">83.3%</span><span class="bar"><i class="p" style="width:83.3%"></i><i class="f" style="width:16.7%"></i><i class="m" style="width:0.0%"></i></span></div></td><td>5</td><td>1</td><td>0</td></tr>
+</tbody></table></div>
+<section class="card host" id="h0"><div class="hosthead"><div><h2>DC01</h2><span class="sub">Windows Server 2022 &middot; Domain Controller</span></div><div class="score"><span class="pct">40.7%</span><span class="chips"><span class="badge b-Pass">11 pass</span><span class="badge b-Fail">16 fail</span><span class="badge b-Manual">2 review</span></span></div></div><div class="facts">
+<div><b>Computer name</b><span>DC01</span></div>
+<div><b>Operating system</b><span>Windows Server 2022 (Windows Server 2022 Standard, build 20348)</span></div>
+<div><b>Detected role</b><span>Domain Controller</span></div>
+<div><b>Domain / workgroup</b><span>contoso.local</span></div>
+<div><b>Version / build</b><span>10.0.20348 / 20348</span></div>
+<div><b>PowerShell version</b><span>5.1.20348.2227</span></div>
+</div>
+<details class="note"><summary>Compliance by category</summary><table><thead><tr><th>Category</th><th>Pass</th><th>Fail</th><th>Review</th><th>Score</th></tr></thead><tbody>
+<tr><td>Account Policies</td><td>1</td><td>2</td><td>0</td><td>33%</td></tr>
+<tr><td>User Rights Assignment</td><td>1</td><td>1</td><td>0</td><td>50%</td></tr>
+<tr><td>Security Options</td><td>1</td><td>2</td><td>0</td><td>33%</td></tr>
+<tr><td>Windows Firewall</td><td>1</td><td>1</td><td>0</td><td>50%</td></tr>
+<tr><td>Advanced Audit Policy</td><td>1</td><td>1</td><td>0</td><td>50%</td></tr>
+<tr><td>Administrative Templates</td><td>0</td><td>1</td><td>0</td><td>0%</td></tr>
+<tr><td>Extra Hardening (non-CIS best practice)</td><td>2</td><td>1</td><td>0</td><td>67%</td></tr>
+<tr><td>Domain Controller (local)</td><td>2</td><td>1</td><td>0</td><td>67%</td></tr>
+<tr><td>Active Directory</td><td>2</td><td>6</td><td>2</td><td>25%</td></tr>
+</tbody></table></details>
+<div class="tools"><button class="on" data-f="all">All (29)</button><button data-f="Fail">Fail (16)</button><button data-f="Pass">Pass (11)</button><button data-f="Manual">Review (1)</button><button data-f="Info">Info (1)</button><button data-expand="1" data-open="0">Expand all</button><input type="search" placeholder="Search checks, values, remediation..." aria-label="Search checks"></div>
+<table><thead><tr><th>ID</th><th>Check</th><th>Level</th><th>Status</th><th>Current value</th><th>Expected</th></tr></thead>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Account Policies (3)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ap-01 enforce password history 24 &gt;= 24 gpo: computer configuration &gt; windows settings &gt; security settings &gt; account policies &gt; password policy -&gt; &gt;= 24 "><td>AP-01</td><td>Enforce password history</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>24</td><td>&gt;= 24</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies &gt; Password Policy -&gt; &gt;= 24</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ap-04 minimum password length 8 &gt;= 14 gpo: computer configuration &gt; windows settings &gt; security settings &gt; account policies &gt; password policy -&gt; &gt;= 14 "><td>AP-04</td><td>Minimum password length</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>8</td><td>&gt;= 14</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies &gt; Password Policy -&gt; &gt;= 14</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ap-08 account lockout threshold (1-5 invalid attempts, not 0) 0 between 1 and 5 gpo: computer configuration &gt; windows settings &gt; security settings &gt; account policies &gt; account lockout policy "><td>AP-08</td><td>Account lockout threshold (1-5 invalid attempts, not 0)</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>0</td><td>between 1 and 5</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies &gt; Account Lockout Policy</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">User Rights Assignment (2)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ur-02a access this computer from the network administrators, authenticated users, enterprise domain controllers administrators, authenticated users, enterprise domain controllers gpo: computer configuration &gt; windows settings &gt; security settings &gt; local policies &gt; user rights assignment "><td>UR-02a</td><td>Access this computer from the network</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS</td><td>Administrators, Authenticated Users, ENTERPRISE DOMAIN CONTROLLERS</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; User Rights Assignment</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ur-15 debug programs administrators, contoso\svc-backup administrators gpo: computer configuration &gt; windows settings &gt; security settings &gt; local policies &gt; user rights assignment (sedebugprivilege) "><td>UR-15</td><td>Debug programs</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>Administrators, CONTOSO\svc-backup</td><td>Administrators</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; User Rights Assignment (SeDebugPrivilege)</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Security Options (3)</td></tr>
+<tr class="chk" data-status="Fail" data-text="so-59 domain controller: ldap server signing requirements = require signing not configured = 2 gpo: computer configuration &gt; windows settings &gt; security settings &gt; local policies &gt; security options &gt; domain controller "><td>SO-59</td><td>Domain controller: LDAP server signing requirements = Require signing</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>Not configured</td><td>= 2</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; Security Options &gt; Domain controller</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="so-56 netlogon: enforce secure channel protection (cve-2020-1472 zerologon) 1 = 1 registry: hklm:\system\currentcontrolset\services\netlogon\parameters\fullsecurechannelprotection = 1 "><td>SO-56</td><td>Netlogon: Enforce secure channel protection (CVE-2020-1472 Zerologon)</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>1</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Registry: HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters\FullSecureChannelProtection = 1</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="so-35 network security: lan manager authentication level = ntlmv2 only 3 (not configured - os default) = 5 gpo: computer configuration &gt; windows settings &gt; security settings &gt; local policies &gt; security options &gt; network security "><td>SO-35</td><td>Network security: LAN Manager authentication level = NTLMv2 only</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>3 (not configured - OS default)</td><td>= 5</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Local Policies &gt; Security Options &gt; Network security</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Windows Firewall (2)</td></tr>
+<tr class="chk" data-status="Pass" data-text="fw-dom-01 domain profile: firewall state = on true on set-netfirewallprofile -profile domain -enabled true "><td>FW-DOM-01</td><td>Domain profile: Firewall state = On</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>True</td><td>On</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-NetFirewallProfile -Profile Domain -Enabled True</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="fw-pub-05 public profile: log dropped packets = yes false true set-netfirewallprofile -profile public -logblocked true "><td>FW-PUB-05</td><td>Public profile: Log dropped packets = Yes</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>False</td><td>True</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-NetFirewallProfile -Profile Public -LogBlocked True</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Advanced Audit Policy (2)</td></tr>
+<tr class="chk" data-status="Pass" data-text="au-02 kerberos authentication service success and failure success and failure auditpol /set /subcategory:&quot;kerberos authentication service&quot; /success:enable /failure:enable "><td>AU-02</td><td>Kerberos Authentication Service</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>Success and Failure</td><td>Success and Failure</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>auditpol /set /subcategory:&quot;Kerberos Authentication Service&quot; /success:enable /failure:enable</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="au-13 directory service changes no auditing success auditpol /set /subcategory:&quot;directory service changes&quot; /success:enable "><td>AU-13</td><td>Directory Service Changes</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>No Auditing</td><td>Success</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>auditpol /set /subcategory:&quot;Directory Service Changes&quot; /success:enable</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Administrative Templates (1)</td></tr>
+<tr class="chk" data-status="Fail" data-text="at-08 powershell: turn on powershell script block logging not configured = 1 gpo: computer configuration &gt; administrative templates &gt; windows components &gt; windows powershell "><td>AT-08</td><td>PowerShell: Turn on PowerShell Script Block Logging</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>Not configured</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Administrative Templates &gt; Windows Components &gt; Windows PowerShell</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Extra Hardening (non-CIS best practice) (3)</td></tr>
+<tr class="chk" data-status="Pass" data-text="bp-01 smbv1 is disabled / not installed smb server: smb1 disabled disabled set-smbserverconfiguration -enablesmb1protocol $false "><td>BP-01</td><td>SMBv1 is disabled / not installed</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>SMB server: SMB1 disabled</td><td>Disabled</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-SmbServerConfiguration -EnableSMB1Protocol $false</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="bp-14 latest security update installed within the last 60 days last update kb5034129 installed 12 day(s) ago (2025-01-14) &lt;= 60 days install the latest monthly cumulative update. "><td>BP-14</td><td>Latest security update installed within the last 60 days</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>Last update KB5034129 installed 12 day(s) ago (2025-01-14)</td><td>&lt;= 60 days</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Install the latest monthly cumulative update.</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="bp-19 no services with unquoted executable paths containing spaces 2 service(s) none quote the imagepath of each service. vendoragent: c:\program files\vendor agent\agent.exe -svc
+backupsvc: c:\program files (x86)\backup tool\svc.exe"><td>BP-19</td><td>No services with unquoted executable paths containing spaces</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>2 service(s)</td><td>None</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Quote the ImagePath of each service.</dd><dt>Evidence</dt><dd>VendorAgent: C:\Program Files\Vendor Agent\agent.exe -svc
+BackupSvc: C:\Program Files (x86)\Backup Tool\svc.exe</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Domain Controller (local) (3)</td></tr>
+<tr class="chk" data-status="Pass" data-text="dc-01 critical ad services running (ntds, netlogon, kdc, dns, dfsr, w32time, adws) all running all running start the stopped services. "><td>DC-01</td><td>Critical AD services running (NTDS, Netlogon, KDC, DNS, DFSR, W32Time, ADWS)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Pass">Pass</span></td><td>All running</td><td>All running</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Start the stopped services.</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="dc-03 sysvol replicates with dfsr (legacy frs not running) frs not running frs stopped / disabled dfsrmig /setglobalstate 3 "><td>DC-03</td><td>SYSVOL replicates with DFSR (legacy FRS not running)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Pass">Pass</span></td><td>FRS not running</td><td>FRS stopped / disabled</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>dfsrmig /setglobalstate 3</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="dc-04 time source is synchronised (not local cmos / free-running clock) local cmos clock domain hierarchy or reliable external ntp w32tm /config /manualpeerlist:&quot;time.windows.com,0x8&quot; /syncfromflags:manual /reliable:yes /update "><td>DC-04</td><td>Time source is synchronised (not local CMOS / free-running clock)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>Local CMOS Clock</td><td>Domain hierarchy or reliable external NTP</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>w32tm /config /manualpeerlist:&quot;time.windows.com,0x8&quot; /syncfromflags:manual /reliable:yes /update</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Active Directory (10)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ad-01a domain functional level &gt;= windows server 2012 r2 (current: windows2016domain) windows2016domain &gt;= windows2012r2domain set-addomainmode -domainmode windows2016domain "><td>AD-01a</td><td>Domain functional level &gt;= Windows Server 2012 R2 (current: Windows2016Domain)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Pass">Pass</span></td><td>Windows2016Domain</td><td>&gt;= Windows2012R2Domain</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-ADDomainMode -DomainMode Windows2016Domain</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-02 active directory recycle bin is enabled disabled enabled enable-adoptionalfeature -identity &quot;recycle bin feature&quot; -scope forestorconfigurationset -target &lt;forest&gt; "><td>AD-02</td><td>Active Directory Recycle Bin is enabled</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>Disabled</td><td>Enabled</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Enable-ADOptionalFeature -Identity &quot;Recycle Bin Feature&quot; -Scope ForestOrConfigurationSet -Target &lt;forest&gt;</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-03 krbtgt password changed within the last 180 days 1143 days (last set 2022-11-02) &lt;= 180 days reset the krbtgt password twice (new-krbtgtkeys.ps1). "><td>AD-03</td><td>krbtgt password changed within the last 180 days</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>1143 days (last set 2022-11-02)</td><td>&lt;= 180 days</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Reset the krbtgt password twice (New-KrbtgtKeys.ps1).</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-04a domain admins has 5 or fewer members 9 member(s) &lt;= 5 remove standing domain admin membership. administrator
+j.smith
+m.jones
+svc-sql
+svc-backup
+adm-lee
+adm-patel
+adm-khan
+helpdesk-lead"><td>AD-04a</td><td>Domain Admins has 5 or fewer members</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>9 member(s)</td><td>&lt;= 5</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Remove standing Domain Admin membership.</dd><dt>Evidence</dt><dd>Administrator
+j.smith
+m.jones
+svc-sql
+svc-backup
+adm-lee
+adm-patel
+adm-khan
+helpdesk-lead</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-06a no privileged (admincount=1) user accounts with an spn (kerberoastable) 1 account(s) none remove the spn, or convert to a gmsa. svc-sql"><td>AD-06a</td><td>No privileged (adminCount=1) user accounts with an SPN (Kerberoastable)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>1 account(s)</td><td>None</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Remove the SPN, or convert to a gMSA.</dd><dt>Evidence</dt><dd>svc-sql</dd></dl></td></tr>
+<tr class="chk" data-status="Manual" data-text="ad-06b enabled user accounts with spns (service accounts - prefer gmsa) 14 account(s) use gmsa / long random passwords migrate to group managed service accounts. svc-sql
+svc-web
+svc-app01"><td>AD-06b</td><td>Enabled user accounts with SPNs (service accounts - prefer gMSA)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Manual">Manual</span></td><td>14 account(s)</td><td>Use gMSA / long random passwords</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Migrate to group Managed Service Accounts.</dd><dt>Evidence</dt><dd>svc-sql
+svc-web
+svc-app01</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-09 ms-ds-machineaccountquota = 0 10 0 set-addomain -replace @{&quot;ms-ds-machineaccountquota&quot;=&quot;0&quot;} "><td>AD-09</td><td>ms-DS-MachineAccountQuota = 0</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>10</td><td>0</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-ADDomain -Replace @{&quot;ms-DS-MachineAccountQuota&quot;=&quot;0&quot;}</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="ad-10a domain policy: minimum password length &gt;= 14 8 &gt;= 14 set-addefaultdomainpasswordpolicy "><td>AD-10a</td><td>Domain policy: minimum password length &gt;= 14</td><td><span class="lvl">AD</span></td><td><span class="badge b-Fail">Fail</span></td><td>8</td><td>&gt;= 14</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-ADDefaultDomainPasswordPolicy</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="ad-13 no gpp &quot;cpassword&quot; values in sysvol (ms14-025) 0 file(s) none delete the preference items. "><td>AD-13</td><td>No GPP &quot;cpassword&quot; values in SYSVOL (MS14-025)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Pass">Pass</span></td><td>0 file(s)</td><td>None</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Delete the preference items.</dd></dl></td></tr>
+<tr class="chk" data-status="Info" data-text="ad-14c fsmo role holders (document and monitor) see evidence   pdc emulator: dc01.contoso.local
+rid master: dc01.contoso.local
+schema master: dc01.contoso.local"><td>AD-14c</td><td>FSMO role holders (document and monitor)</td><td><span class="lvl">AD</span></td><td><span class="badge b-Info">Info</span></td><td>See evidence</td><td></td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd></dd><dt>Evidence</dt><dd>PDC emulator: DC01.contoso.local
+RID master: DC01.contoso.local
+Schema master: DC01.contoso.local</dd></dl></td></tr>
+</tbody>
+</table></section>
+<section class="card host" id="h1"><div class="hosthead"><div><h2>SRV-APP01</h2><span class="sub">Windows Server 2012 R2 &middot; Member/Standalone Server</span></div><div class="score"><span class="pct">50.0%</span><span class="chips"><span class="badge b-Pass">4 pass</span><span class="badge b-Fail">4 fail</span><span class="badge b-Manual">1 review</span></span></div></div><div class="facts">
+<div><b>Computer name</b><span>SRV-APP01</span></div>
+<div><b>Operating system</b><span>Windows Server 2012 R2 (Standard, build 9600)</span></div>
+<div><b>Detected role</b><span>Member/Standalone Server</span></div>
+<div><b>Domain / workgroup</b><span>contoso.local</span></div>
+</div>
+<details class="note"><summary>Compliance by category</summary><table><thead><tr><th>Category</th><th>Pass</th><th>Fail</th><th>Review</th><th>Score</th></tr></thead><tbody>
+<tr><td>Account Policies</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>User Rights Assignment</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>Security Options</td><td>1</td><td>1</td><td>0</td><td>50%</td></tr>
+<tr><td>Administrative Templates</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>System Services</td><td>0</td><td>1</td><td>0</td><td>0%</td></tr>
+<tr><td>Extra Hardening (non-CIS best practice)</td><td>0</td><td>2</td><td>1</td><td>0%</td></tr>
+</tbody></table></details>
+<div class="tools"><button class="on" data-f="all">All (9)</button><button data-f="Fail">Fail (4)</button><button data-f="Pass">Pass (4)</button><button data-f="Manual">Review (1)</button><button data-f="Info">Info (0)</button><button data-expand="1" data-open="0">Expand all</button><input type="search" placeholder="Search checks, values, remediation..." aria-label="Search checks"></div>
+<table><thead><tr><th>ID</th><th>Check</th><th>Level</th><th>Status</th><th>Current value</th><th>Expected</th></tr></thead>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Account Policies (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ap-04 minimum password length 14 &gt;= 14 gpo: computer configuration &gt; windows settings &gt; security settings &gt; account policies "><td>AP-04</td><td>Minimum password length</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>14</td><td>&gt;= 14</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">User Rights Assignment (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ur-05b allow log on locally administrators administrators gpo: computer configuration &gt; windows settings &gt; security settings &gt; user rights assignment "><td>UR-05b</td><td>Allow log on locally</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>Administrators</td><td>Administrators</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; User Rights Assignment</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Security Options (2)</td></tr>
+<tr class="chk" data-status="Fail" data-text="so-01 accounts: administrator account status = disabled 0 = 0 gpo: computer configuration &gt; windows settings &gt; security settings &gt; security options &gt; accounts "><td>SO-01</td><td>Accounts: Administrator account status = Disabled</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>0</td><td>= 0</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Security Options &gt; Accounts</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="so-17 microsoft network client: digitally sign communications (always) 1 = 1 gpo: computer configuration &gt; windows settings &gt; security settings &gt; security options "><td>SO-17</td><td>Microsoft network client: Digitally sign communications (always)</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>1</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Security Options</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Administrative Templates (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="at-19 rds: require network level authentication 1 = 1 gpo: remote desktop services &gt; security "><td>AT-19</td><td>RDS: Require Network Level Authentication</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>1</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Remote Desktop Services &gt; Security</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">System Services (1)</td></tr>
+<tr class="chk" data-status="Fail" data-text="sv-23 ensure &#x27;remote registry&#x27; (remoteregistry) is disabled or not installed start type: automatic disabled / not installed set-service remoteregistry -startuptype disabled "><td>SV-23</td><td>Ensure &#x27;Remote Registry&#x27; (RemoteRegistry) is disabled or not installed</td><td><span class="lvl">L2</span></td><td><span class="badge b-Fail">Fail</span></td><td>Start type: Automatic</td><td>Disabled / not installed</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Set-Service RemoteRegistry -StartupType Disabled</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Extra Hardening (non-CIS best practice) (3)</td></tr>
+<tr class="chk" data-status="Fail" data-text="bp-12 local administrator password is managed by laps no laps policy detected laps enabled by policy deploy windows laps. "><td>BP-12</td><td>Local administrator password is managed by LAPS</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>No LAPS policy detected</td><td>LAPS enabled by policy</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Deploy Windows LAPS.</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="bp-15 operating system / build is within microsoft support server 2012 r2 (esu ended 2026-10-13) - end of support 2023-10-10 supported upgrade to a supported release. "><td>BP-15</td><td>Operating system / build is within Microsoft support</td><td><span class="lvl">L1</span></td><td><span class="badge b-Fail">Fail</span></td><td>Server 2012 R2 (ESU ended 2026-10-13) - end of support 2023-10-10</td><td>Supported</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Upgrade to a supported release.</dd></dl></td></tr>
+<tr class="chk" data-status="Manual" data-text="bp-20 non-default file shares (review permissions) 2 share(s) only required shares review each share with get-smbshareaccess. data -&gt; d:\data
+scans -&gt; d:\scans"><td>BP-20</td><td>Non-default file shares (review permissions)</td><td><span class="lvl">L1</span></td><td><span class="badge b-Manual">Manual</span></td><td>2 share(s)</td><td>Only required shares</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Review each share with Get-SmbShareAccess.</dd><dt>Evidence</dt><dd>Data -&gt; D:\Data
+Scans -&gt; D:\Scans</dd></dl></td></tr>
+</tbody>
+</table></section>
+<section class="card host" id="h2"><div class="hosthead"><div><h2>WKS-001</h2><span class="sub">Windows 11 &middot; Workstation</span></div><div class="score"><span class="pct">83.3%</span><span class="chips"><span class="badge b-Pass">5 pass</span><span class="badge b-Fail">1 fail</span><span class="badge b-Manual">0 review</span></span></div></div><div class="facts">
+<div><b>Computer name</b><span>WKS-001</span></div>
+<div><b>Operating system</b><span>Windows 11 (Windows 11 Enterprise, build 22631)</span></div>
+<div><b>Detected role</b><span>Workstation</span></div>
+<div><b>Domain / workgroup</b><span>contoso.local</span></div>
+</div>
+<details class="note"><summary>Compliance by category</summary><table><thead><tr><th>Category</th><th>Pass</th><th>Fail</th><th>Review</th><th>Score</th></tr></thead><tbody>
+<tr><td>Account Policies</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>Security Options</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>Administrative Templates</td><td>1</td><td>0</td><td>0</td><td>100%</td></tr>
+<tr><td>Extra Hardening (non-CIS best practice)</td><td>2</td><td>1</td><td>0</td><td>67%</td></tr>
+</tbody></table></details>
+<div class="tools"><button class="on" data-f="all">All (6)</button><button data-f="Fail">Fail (1)</button><button data-f="Pass">Pass (5)</button><button data-f="Manual">Review (0)</button><button data-f="Info">Info (0)</button><button data-expand="1" data-open="0">Expand all</button><input type="search" placeholder="Search checks, values, remediation..." aria-label="Search checks"></div>
+<table><thead><tr><th>ID</th><th>Check</th><th>Level</th><th>Status</th><th>Current value</th><th>Expected</th></tr></thead>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Account Policies (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="ap-05 password must meet complexity requirements 1 = 1 gpo: computer configuration &gt; windows settings &gt; security settings &gt; account policies "><td>AP-05</td><td>Password must meet complexity requirements</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>1</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Account Policies</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Security Options (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="so-43 uac: behavior of the elevation prompt for administrators 2 = 2 gpo: computer configuration &gt; windows settings &gt; security settings &gt; security options "><td>SO-43</td><td>UAC: Behavior of the elevation prompt for administrators</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>2</td><td>= 2</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: Computer Configuration &gt; Windows Settings &gt; Security Settings &gt; Security Options</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Administrative Templates (1)</td></tr>
+<tr class="chk" data-status="Pass" data-text="at-45 windows defender smartscreen enabled 1 = 1 gpo: file explorer "><td>AT-45</td><td>Windows Defender SmartScreen enabled</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>1</td><td>= 1</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>GPO: File Explorer</dd></dl></td></tr>
+</tbody>
+<tbody class="cat"><tr class="cathead"><td colspan="6">Extra Hardening (non-CIS best practice) (3)</td></tr>
+<tr class="chk" data-status="Pass" data-text="bp-13 anti-malware active, real-time protection on, signatures &lt;= 7 days old amservice=true; realtime=true; signatureage=0 day(s) real-time protection enabled and up to date enable defender. "><td>BP-13</td><td>Anti-malware active, real-time protection on, signatures &lt;= 7 days old</td><td><span class="lvl">L1</span></td><td><span class="badge b-Pass">Pass</span></td><td>AMService=True; RealTime=True; SignatureAge=0 day(s)</td><td>Real-time protection enabled and up to date</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Enable Defender.</dd></dl></td></tr>
+<tr class="chk" data-status="Fail" data-text="bp-17 bitlocker protects the os drive (c:) protection off protection on enable-bitlocker -mountpoint c: -recoverypasswordprotector -tpmprotector "><td>BP-17</td><td>BitLocker protects the OS drive (C:)</td><td><span class="lvl">L2</span></td><td><span class="badge b-Fail">Fail</span></td><td>Protection OFF</td><td>Protection ON</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Enable-BitLocker -MountPoint C: -RecoveryPasswordProtector -TpmProtector</dd></dl></td></tr>
+<tr class="chk" data-status="Pass" data-text="bp-16 secure boot is enabled true enabled enable uefi secure boot. "><td>BP-16</td><td>Secure Boot is enabled</td><td><span class="lvl">L2</span></td><td><span class="badge b-Pass">Pass</span></td><td>True</td><td>Enabled</td></tr>
+<tr class="det" hidden><td colspan="6"><dl><dt>Remediation</dt><dd>Enable UEFI Secure Boot.</dd></dl></td></tr>
+</tbody>
+</table></section>
+<details class="note card"><summary>About this report</summary><p>Status meanings: <b>Pass</b> = effective value meets the recommendation; <b>Fail</b> = does not meet it or is not configured; <b>Review</b> = needs human judgement; <b>Info</b> = informational. Compliance % = Pass / (Pass + Fail). Check IDs are specific to this tool and follow the intent of the CIS Benchmarks; they are not a CIS-CAT certified result.</p></details>
+</div><script>document.querySelectorAll('.host').forEach(function(h){
+  var f='all',q='';
+  var rows=h.querySelectorAll('tr.chk');
+  function apply(){
+    rows.forEach(function(r){
+      var ok=(f==='all'||r.dataset.status===f)&&(!q||r.dataset.text.indexOf(q)>-1);
+      r.hidden=!ok;
+      var d=r.nextElementSibling;
+      if(!ok){d.hidden=true;}
+    });
+    h.querySelectorAll('tbody.cat').forEach(function(t){
+      var any=t.querySelector('tr.chk:not([hidden])');
+      t.hidden=!any;
+    });
+  }
+  h.querySelectorAll('.tools button[data-f]').forEach(function(b){
+    b.addEventListener('click',function(){
+      f=b.dataset.f;
+      h.querySelectorAll('.tools button[data-f]').forEach(function(x){x.classList.toggle('on',x===b)});
+      apply();
+    });
+  });
+  var s=h.querySelector('.tools input');
+  s.addEventListener('input',function(){q=s.value.toLowerCase();apply();});
+  rows.forEach(function(r){r.addEventListener('click',function(){var d=r.nextElementSibling;d.hidden=!d.hidden;});});
+  var ex=h.querySelector('[data-expand]');
+  if(ex){ex.addEventListener('click',function(){
+    var open=ex.dataset.open!=='1';ex.dataset.open=open?'1':'0';
+    rows.forEach(function(r){if(!r.hidden){r.nextElementSibling.hidden=!open;}});
+    ex.textContent=open?'Collapse all':'Expand all';
+  });}
+});</script></body></html>
