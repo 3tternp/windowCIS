@@ -45,6 +45,16 @@
 .PARAMETER ForceAD
     Run the domain-wide AD checks even if the target is not a DC (needs RSAT ActiveDirectory module).
 
+.PARAMETER TargetType
+    What the operator expects the target to be: Auto (default), Workstation, Server or DomainController.
+    A mismatch with the detected role is reported in the "Scan Selection" category (used by WinCIS-GUI.ps1).
+
+.PARAMETER ExpectedOS
+    Expected operating system, e.g. 'Windows 11' or 'Windows Server 2022'. Auto = no expectation.
+
+.PARAMETER LogPath
+    Optional text file that receives the progress messages (used by WinCIS-GUI.ps1 to show a live log).
+
 .PARAMETER ExportCsv
     Also write all results to CSV.
 
@@ -72,6 +82,9 @@ param(
     [ValidateSet('L1', 'L2')][string]$Level = 'L2',
     [switch]$SkipAD,
     [switch]$ForceAD,
+    [ValidateSet('Auto', 'Workstation', 'Server', 'DomainController')][string]$TargetType = 'Auto',
+    [string]$ExpectedOS = 'Auto',
+    [string]$LogPath,
     [switch]$ExportCsv,
     [switch]$ExportJson,
     [switch]$OpenReport
@@ -84,7 +97,7 @@ $ToolVersion = '2.0'
 #  Completely self contained: no references to variables outside the block.
 ###############################################################################
 $Collector = {
-    param([string]$Level, [bool]$RunDomain, [bool]$SkipAD, [bool]$ForceAD)
+    param([string]$Level, [bool]$RunDomain, [bool]$SkipAD, [bool]$ForceAD, [string]$TargetType = 'Auto', [string]$ExpectedOS = 'Auto')
 
     $ErrorActionPreference = 'SilentlyContinue'
     $results = New-Object System.Collections.ArrayList
@@ -310,6 +323,19 @@ $Collector = {
         $modes = @{ 0 = 'Boot'; 1 = 'System'; 2 = 'Automatic'; 3 = 'Manual'; 4 = 'Disabled' }
         $st = 'Fail'; if ([int]$start -eq 4) { $st = 'Pass' }
         Add-Result $Id 'System Services' "Ensure '$Title' ($Name) is disabled or not installed" $Lvl $st 'Disabled / not installed' ("Start type: " + $modes[[int]$start]) $fix
+    }
+
+    # ------------------------------------------------------------------ scan selection (what the operator asked for)
+    $cSel = 'Scan Selection'
+    if ($TargetType -ne 'Auto') {
+        $match = ($TargetType -eq 'Workstation' -and $isWS) -or ($TargetType -eq 'Server' -and $isMS) -or ($TargetType -eq 'DomainController' -and $isDC)
+        # A confirmation is informational (kept out of the compliance score); a mismatch needs review
+        $st = 'Manual'; if ($match) { $st = 'Info' }
+        Add-Result 'SEL-01' $cSel "Selected target type matches the detected role ($TargetType)" 'SEL' $st $TargetType $role 'The detected role decides which checks run. Select the correct target type, or confirm the machine is what you expect.'
+    }
+    if ($ExpectedOS -and $ExpectedOS -ne 'Auto') {
+        $st = 'Manual'; if ($osName -eq $ExpectedOS) { $st = 'Info' }
+        Add-Result 'SEL-02' $cSel 'Selected operating system matches the detected operating system' 'SEL' $st $ExpectedOS $osName 'Checks are chosen from the detected build, not from the selection. Verify you scanned the intended machine.'
     }
 
     # ------------------------------------------------------------------ collect raw data
@@ -1261,20 +1287,28 @@ document.querySelectorAll('.host').forEach(function(h){
 ###############################################################################
 #  MAIN
 ###############################################################################
-Write-Host ''
-Write-Host "WinCIS-Audit v$ToolVersion - CIS benchmark + Active Directory audit" -ForegroundColor Cyan
-Write-Host ('Targets: ' + ($ComputerName -join ', ')) -ForegroundColor Cyan
+function Say {
+    param([string]$Msg, [string]$Color = 'Gray')
+    Write-Host $Msg -ForegroundColor $Color
+    if ($LogPath) { try { Add-Content -Path $LogPath -Value $Msg -Encoding UTF8 } catch { } }
+}
+
+Say ''
+Say "WinCIS-Audit v$ToolVersion - CIS benchmark + Active Directory audit" 'Cyan'
+Say ('Targets: ' + ($ComputerName -join ', ') + "   (type: $TargetType, OS: $ExpectedOS, level: $Level)") 'Cyan'
 
 if (-not (Test-Path $OutputPath)) { New-Item -ItemType Directory -Path $OutputPath -Force | Out-Null }
 
 $hostResults = @()
 $domainDone = $false
 $localNames = @('.', 'localhost', $env:COMPUTERNAME, "$env:COMPUTERNAME.$env:USERDNSDOMAIN")
+# Choosing "Domain Controller" from a machine that is not a DC still attempts the domain-wide AD checks (needs RSAT)
+$forceAdEffective = ($ForceAD.IsPresent -or (($TargetType -eq 'DomainController') -and -not $SkipAD.IsPresent))
 
 foreach ($c in $ComputerName) {
-    Write-Host "[*] Auditing $c ..." -ForegroundColor Yellow
+    Say "[*] Auditing $c ..." 'Yellow'
     $isLocal = ($localNames -contains $c)
-    $argsList = @($Level, (-not $domainDone), $SkipAD.IsPresent, $ForceAD.IsPresent)
+    $argsList = @($Level, (-not $domainDone), $SkipAD.IsPresent, $forceAdEffective, $TargetType, $ExpectedOS)
     try {
         if ($isLocal) {
             $r = & $Collector @argsList
@@ -1287,11 +1321,12 @@ foreach ($c in $ComputerName) {
         if ($r.DomainChecksRan) { $domainDone = $true }
         $n = @($r.Results).Count
         $f = @($r.Results | Where-Object { $_.Status -eq 'Fail' }).Count
-        Write-Host ("    {0}: {1} checks, {2} failed" -f $c, $n, $f) -ForegroundColor Green
+        if ($r.Error) { Say "    ${c}: $($r.Error)" 'Red' }
+        else { Say ("    {0}: {1} - {2} checks, {3} failed" -f $c, $r.OSName, $n, $f) 'Green' }
         $hostResults += $r
     }
     catch {
-        Write-Host "    FAILED: $($_.Exception.Message)" -ForegroundColor Red
+        Say "    FAILED: $($_.Exception.Message)" 'Red'
         $hostResults += [pscustomobject]@{ ComputerName = $c; Error = $_.Exception.Message; Facts = @(); Results = @(); OSName = 'Unknown'; Role = 'Unknown'; DomainChecksRan = $false }
     }
 }
@@ -1299,12 +1334,13 @@ foreach ($c in $ComputerName) {
 $stamp = Get-Date -Format 'yyyyMMdd_HHmm'
 $htmlPath = Join-Path $OutputPath "WinCIS_Report_$stamp.html"
 New-HtmlReport -HostResults $hostResults -Path $htmlPath
-Write-Host "[+] HTML report: $htmlPath" -ForegroundColor Cyan
+Say "[+] HTML report: $htmlPath" 'Cyan'
 
 if ($ExportCsv -or $ExportJson) {
     $flat = foreach ($h in $hostResults) { foreach ($r in @($h.Results)) { $r | Select-Object @{n = 'Computer'; e = { $h.ComputerName } }, @{n = 'OS'; e = { $h.OSName } }, @{n = 'Role'; e = { $h.Role } }, Id, Category, Title, Level, Status, Expected, Actual, Remediation, Evidence } }
-    if ($ExportCsv) { $p = Join-Path $OutputPath "WinCIS_Results_$stamp.csv"; $flat | Export-Csv -Path $p -NoTypeInformation -Encoding UTF8; Write-Host "[+] CSV: $p" -ForegroundColor Cyan }
-    if ($ExportJson) { $p = Join-Path $OutputPath "WinCIS_Results_$stamp.json"; $flat | ConvertTo-Json -Depth 4 | Set-Content -Path $p -Encoding UTF8; Write-Host "[+] JSON: $p" -ForegroundColor Cyan }
+    if ($ExportCsv) { $p = Join-Path $OutputPath "WinCIS_Results_$stamp.csv"; $flat | Export-Csv -Path $p -NoTypeInformation -Encoding UTF8; Say "[+] CSV: $p" 'Cyan' }
+    if ($ExportJson) { $p = Join-Path $OutputPath "WinCIS_Results_$stamp.json"; $flat | ConvertTo-Json -Depth 4 | Set-Content -Path $p -Encoding UTF8; Say "[+] JSON: $p" 'Cyan' }
 }
+Say '[done] Scan finished.' 'Green'
 
 if ($OpenReport) { Start-Process $htmlPath }
