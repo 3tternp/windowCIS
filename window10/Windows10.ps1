@@ -121,6 +121,8 @@ $nomdossier = "Audit_CONF_" + $date
 New-Item -ItemType Directory -Name $nomdossier
 
 Set-Location $nomdossier
+# Remember the evidence folder: the script leaves it (Set-Location ..) before the scored audit runs
+$auditEvidenceDir = (Get-Location).Path
 
 #Get Intel On the machine
 
@@ -9853,7 +9855,7 @@ $wincisScript = Join-Path (Split-Path -Parent $PSScriptRoot) "WinCIS-Audit.ps1"
 if (Test-Path $wincisScript) {
   $ErrorActionPreference = 'Continue'
   try {
-    & $wincisScript -OutputPath (Get-Location).Path -ExportCsv -ExportJson
+    & $wincisScript -OutputPath $auditEvidenceDir -ExportCsv -ExportJson
   }
   catch {
     Write-Host "WinCIS-Audit failed: $($_.Exception.Message)" -ForegroundColor Red
