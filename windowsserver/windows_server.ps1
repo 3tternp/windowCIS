@@ -118,6 +118,8 @@ $nomdossier = "Audit_CONF_" + $date
 New-Item -ItemType Directory -Name $nomdossier
 
 Set-Location $nomdossier
+# Remember the evidence folder: the script leaves it (Set-Location ..) before the scored audit runs
+$auditEvidenceDir = (Get-Location).Path
 
 #Get intel from the machine
 
@@ -6978,6 +6980,21 @@ Write-Host "#########>END Audit<#########" -ForegroundColor DarkGreen
 Set-Location ..
 
 
-
-
-
+#########>Scored CIS audit + HTML report (WinCIS-Audit)<#########
+# Added: runs the unified WinCIS-Audit.ps1 from the repository root for this machine (Windows Server 2012 - 2025 (member / standalone server)).
+# It detects the OS/role automatically, evaluates PASS/FAIL for every check and writes
+# WinCIS_Report_<date>.html (+ CSV/JSON) next to the evidence files collected above.
+Write-Host "#########>Begin scored CIS audit and HTML report<#########" -ForegroundColor Green
+$wincisScript = Join-Path (Split-Path -Parent $PSScriptRoot) "WinCIS-Audit.ps1"
+if (Test-Path $wincisScript) {
+  $ErrorActionPreference = 'Continue'
+  try {
+    & $wincisScript -OutputPath $auditEvidenceDir -ExportCsv -ExportJson
+  }
+  catch {
+    Write-Host "WinCIS-Audit failed: $($_.Exception.Message)" -ForegroundColor Red
+  }
+}
+else {
+  Write-Host "WinCIS-Audit.ps1 not found at $wincisScript - keep the repository folder structure intact to get the HTML report." -ForegroundColor Yellow
+}
