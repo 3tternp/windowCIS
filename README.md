@@ -19,3 +19,40 @@ C:>.\WindowsAD.ps1
 For Auditing Normal windows server run following command inside windowsserver folder
 
 C:>.\windows_server.ps1
+
+
+---
+
+## NEW: WinCIS-Audit.ps1 - unified CIS + Active Directory audit with HTML report
+
+One script for **Windows Server 2012 / 2012 R2 / 2016 / 2019 / 2022 / 2025**, **Active Directory Domain Controllers**
+and **Windows 10 / Windows 11** workstations. OS, build and role are detected automatically and only the applicable
+checks run. Each check is a real PASS / FAIL evaluation with the current value, expected value and remediation.
+
+Run from an elevated PowerShell:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+
+# local machine
+.\WinCIS-Audit.ps1
+
+# several systems at once (servers, DCs, workstations) over WinRM, with CSV/JSON export
+.\WinCIS-Audit.ps1 -ComputerName DC01,SRV-APP01,WKS-001 -Credential (Get-Credential) -ExportCsv -ExportJson -OpenReport
+
+# Level 1 only, skip the domain-wide AD checks
+.\WinCIS-Audit.ps1 -Level L1 -SkipAD
+```
+
+Coverage: account/lockout policy, user rights assignment, security options, Windows Firewall profiles, advanced audit
+policy, administrative templates, unneeded services, extra hardening (SMBv1, TLS, LAPS, Defender, patch level,
+BitLocker, unquoted service paths ...), Domain Controller local hardening (LDAP signing, Zerologon, FRS/DFSR, time
+source ...) and domain-wide AD checks (functional level, Recycle Bin, krbtgt age, privileged groups, Kerberoasting /
+AS-REP, delegation, stale accounts, password policy, trusts, LAPS, GPP passwords, replication, DNS ...).
+
+The report (`WinCIS_Report_<date>.html`) is a single self-contained file with an overview, per-system compliance
+score, category breakdown, status filters, search and expandable remediation/evidence per check.
+Check IDs are specific to this tool and follow the intent of the CIS Benchmarks (they are not a CIS-CAT certified
+result). Domain-wide AD checks need the ActiveDirectory PowerShell module (present on DCs) and run once per run, from
+the first DC in `-ComputerName` (or use `-ForceAD` from an RSAT-equipped machine). The older per-OS scripts above are
+kept unchanged.
