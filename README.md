@@ -56,3 +56,9 @@ Check IDs are specific to this tool and follow the intent of the CIS Benchmarks 
 result). Domain-wide AD checks need the ActiveDirectory PowerShell module (present on DCs) and run once per run, from
 the first DC in `-ComputerName` (or use `-ForceAD` from an RSAT-equipped machine). The older per-OS scripts above are
 kept unchanged.
+
+### Legacy scripts now also produce the HTML report
+`window10/Windows10.ps1`, `windowsserver/windows_server.ps1` and `windowsAD/WindowsAD.ps1` still collect their raw
+evidence files (inventory, registry exports, CSVs). When they finish they now automatically call `WinCIS-Audit.ps1`
+from the repository root, so the same audit folder also receives `WinCIS_Report_<date>.html` plus CSV/JSON results.
+Keep the repository folder structure intact (the scripts look for `..\WinCIS-Audit.ps1`).
